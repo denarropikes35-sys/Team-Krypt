@@ -4,6 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08080d">
+
 <title>Team Krypt | Official</title>
 
 <style>
@@ -15,149 +17,252 @@
   scroll-behavior: smooth;
 }
 
+:root {
+  --bg: #08080d;
+  --surface: #101019;
+  --card: #141420;
+  --purple: #873cff;
+  --purple-light: #a879ff;
+  --silver: #c5c7d1;
+  --muted: #9292a3;
+}
+
 body {
-  background: #08080d;
+  background: var(--bg);
   color: white;
   overflow-x: hidden;
 }
 
+a {
+  color: inherit;
+}
+
+/* HEADER */
+
 header {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: rgba(8,8,13,.95);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid #29202e;
+  z-index: 100;
   padding: 18px 7%;
+  background: rgba(8,8,13,.94);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid #252333;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
 }
 
 .logo {
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 900;
-  color: #ff4fa3;
-  letter-spacing: 2px;
-  animation: logoGlow 3s infinite alternate;
+  letter-spacing: 3px;
+  color: var(--silver);
+}
+
+.logo span {
+  color: var(--purple-light);
 }
 
 nav {
   display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 25px;
 }
 
 nav a {
-  color: white;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13px;
+  color: #c2c2cf;
   transition: .3s;
 }
 
 nav a:hover {
-  color: #ff4fa3;
-  text-shadow: 0 0 12px #ff4fa3;
+  color: var(--purple-light);
 }
 
+.menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid #393448;
+  color: white;
+  padding: 9px 13px;
+  font-size: 20px;
+}
+
+/* HERO */
+
 .hero {
-  min-height: 480px;
+  min-height: 590px;
+  padding: 100px 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 60px 20px;
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 45%, #49123d 0%, #160d20 35%, #08080d 75%);
+    radial-gradient(ellipse at center,
+    rgba(100,43,190,.28),
+    transparent 65%),
+    #08080d;
 }
 
 .hero::before {
   content: "";
   position: absolute;
-  inset: -50%;
-  background: linear-gradient(
-    120deg,
-    transparent 35%,
-    rgba(255,79,163,.10) 50%,
-    transparent 65%
-  );
-  animation: backgroundMove 9s linear infinite;
-  pointer-events: none;
+  width: 500px;
+  height: 500px;
+  border: 1px solid rgba(167,121,255,.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 100px rgba(135,60,255,.10),
+    inset 0 0 100px rgba(135,60,255,.08);
+  animation: pulse 6s infinite alternate;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: var(--silver);
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 25px;
+  animation: fadeUp 1s both;
 }
 
 .hero h1 {
-  font-size: clamp(42px, 9vw, 75px);
+  font-size: clamp(48px, 10vw, 100px);
+  letter-spacing: 7px;
   font-weight: 900;
-  letter-spacing: 5px;
-  background: linear-gradient(90deg, #ff4fa3, #a65cff, #ff4fa3);
-  background-size: 200%;
+  background: linear-gradient(
+    110deg,
+    #fff,
+    #b9a0ed,
+    #873cff,
+    #fff
+  );
+  background-size: 250%;
   color: transparent;
   background-clip: text;
-  animation: titleGlow 4s linear infinite, fadeUp 1s ease both;
+  animation: titleMove 7s linear infinite, fadeUp 1s both;
 }
 
 .hero p {
-  color: #c5b6cb;
-  margin-top: 15px;
+  color: #aaa9ba;
+  margin-top: 20px;
   font-size: 16px;
-  animation: fadeUp 1s .2s ease both;
+  letter-spacing: 1px;
+  animation: fadeUp 1s .2s both;
 }
 
-.hero a {
-  margin-top: 28px;
-  padding: 14px 28px;
-  border-radius: 8px;
-  background: linear-gradient(90deg, #ff4fa3, #a65cff);
-  color: white;
-  font-weight: bold;
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.btn {
+  display: inline-block;
   text-decoration: none;
+  padding: 15px 26px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 1px;
   transition: .3s;
-  animation: fadeUp 1s .4s ease both;
 }
 
-.hero a:hover {
-  transform: translateY(-4px) scale(1.04);
-  box-shadow: 0 0 25px #ff4fa3;
+.btn-primary {
+  background: var(--purple);
+  color: white;
 }
+
+.btn-secondary {
+  border: 1px solid #555064;
+  color: var(--silver);
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(135,60,255,.25);
+}
+
+/* GENERAL SECTIONS */
 
 section {
-  padding: 75px 7%;
+  padding: 85px 7%;
+  scroll-margin-top: 75px;
 }
 
-.section-title {
+.section-heading {
   text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
   font-size: 32px;
-  margin-bottom: 12px;
+  letter-spacing: 2px;
 }
 
-.section-subtitle {
-  text-align: center;
-  color: #aaa;
-  margin-bottom: 35px;
+.section-heading p {
+  color: var(--muted);
+  margin-top: 12px;
+  font-size: 14px;
 }
 
 .accent {
-  color: #ff4fa3;
+  color: var(--purple-light);
 }
 
-/* SWIPEABLE ROSTER */
+.overline {
+  color: var(--purple-light);
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+/* ABOUT */
+
+.about {
+  background: #0d0d15;
+}
+
+.about-content {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-content h3 {
+  font-size: 25px;
+  color: var(--silver);
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  color: #a6a5b5;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+/* ROSTER */
 
 .roster-wrapper {
-  max-width: 1100px;
+  max-width: 1150px;
   margin: auto;
 }
 
 .roster-track {
   display: flex;
-  gap: 18px;
+  gap: 20px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
   padding: 12px 5px 25px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -170,183 +275,288 @@ section {
 .member-card {
   flex: 0 0 230px;
   scroll-snap-align: center;
-  background: #121019;
-  border: 1px solid #332238;
-  border-radius: 14px;
-  padding: 22px 16px;
+  background: linear-gradient(145deg,#191824,#101019);
+  border: 1px solid #30283e;
+  border-radius: 12px;
+  padding: 23px 16px;
   text-align: center;
-  transition: .3s;
+  transition: .35s;
 }
 
 .member-card:hover {
-  border-color: #ff4fa3;
-  transform: translateY(-5px);
+  transform: translateY(-7px);
+  border-color: var(--purple);
+  box-shadow: 0 10px 35px rgba(135,60,255,.12);
 }
 
 .member-pfp {
   width: 155px;
   height: 155px;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 10px;
   background: #08080d;
-  border: 2px solid #332238;
+  border: 1px solid #62517c;
   display: block;
   margin: 0 auto 18px;
 }
 
 .member-card h3 {
-  color: #fff;
-  font-size: 20px;
-  margin-bottom: 9px;
+  font-size: 19px;
+  margin-bottom: 12px;
 }
 
 .member-role {
   display: inline-block;
-  color: #ff65b0;
-  font-size: 13px;
-  font-weight: bold;
-  background: #261323;
   padding: 7px 12px;
-  border-radius: 20px;
+  border-radius: 4px;
+  color: #d2baff;
+  background: rgba(135,60,255,.13);
+  border: 1px solid #49346b;
+  font-size: 11px;
+  font-weight: bold;
 }
 
 .roster-controls {
   display: flex;
   justify-content: center;
-  align-items: center;
-  gap: 18px;
-  margin-top: 10px;
+  gap: 15px;
+  margin-top: 12px;
 }
 
 .roster-controls button {
   width: 45px;
   height: 42px;
-  padding: 0;
-  font-size: 22px;
+  background: #171421;
+  border: 1px solid #49346b;
+  border-radius: 6px;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.roster-controls button:hover {
+  background: var(--purple);
 }
 
 .roster-hint {
   text-align: center;
-  color: #888;
-  font-size: 13px;
-  margin-top: 15px;
+  color: #777585;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 18px;
 }
 
 /* REQUIREMENTS */
 
 .requirements {
-  background: #100d16;
+  background: #0d0d15;
 }
 
 .requirements-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-  max-width: 1050px;
+  max-width: 1100px;
   margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
 }
 
 .requirement-card {
-  background: #18131f;
-  border: 1px solid #3a2541;
-  border-radius: 12px;
-  padding: 24px;
+  background: linear-gradient(145deg,#191824,#11111a);
+  border: 1px solid #30283e;
+  border-radius: 10px;
+  padding: 26px;
   transition: .3s;
 }
 
 .requirement-card:hover {
-  transform: translateY(-7px);
-  border-color: #a65cff;
-  box-shadow: 0 0 20px rgba(166,92,255,.18);
+  transform: translateY(-5px);
+  border-color: var(--purple);
 }
 
 .requirement-card h3 {
-  color: #ff65b0;
-  margin-bottom: 15px;
+  color: var(--purple-light);
+  margin-bottom: 18px;
 }
 
 .requirement-card ul {
   padding-left: 18px;
-  color: #c9c0ce;
-  line-height: 1.8;
+  color: #b7b5c5;
+  line-height: 2;
+  font-size: 13px;
+}
+
+/* MEDIA */
+
+.media-grid {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 20px;
+}
+
+.media-card {
+  min-height: 170px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(145deg,#201a30,#11111a);
+  border: 1px solid #373047;
+  border-radius: 10px;
+  transition: .3s;
+}
+
+.media-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--purple);
+}
+
+.media-card h3 {
+  color: var(--silver);
+  margin-bottom: 9px;
+}
+
+.media-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* NEWS */
+
+.news-box {
+  max-width: 850px;
+  margin: auto;
+  padding: 35px;
+  text-align: center;
+  background: #13121d;
+  border: 1px solid #393047;
+  border-radius: 10px;
+}
+
+.news-box h3 {
+  color: var(--silver);
+  margin-bottom: 12px;
+}
+
+.news-box p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
 }
 
 /* APPLICATION */
 
+.apply {
+  background: #0d0d15;
+}
+
 .apply-box {
   max-width: 650px;
   margin: auto;
-  background: #121019;
-  border: 1px solid #39233e;
-  border-radius: 14px;
-  padding: 30px;
-  transition: .3s;
-}
-
-.apply-box:hover {
-  border-color: #ff4fa3;
-  box-shadow: 0 0 25px rgba(255,79,163,.12);
+  padding: 32px;
+  background: #15141f;
+  border: 1px solid #393047;
+  border-radius: 12px;
 }
 
 form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 15px;
 }
 
 input, select, textarea {
   width: 100%;
-  padding: 14px;
-  border-radius: 7px;
-  border: 1px solid #403047;
-  background: #09080e;
+  padding: 15px;
+  border-radius: 6px;
+  border: 1px solid #393448;
+  background: #09090f;
   color: white;
   outline: none;
-  font-size: 15px;
+  font-size: 14px;
   transition: .3s;
 }
 
 input:focus, select:focus, textarea:focus {
-  border-color: #ff4fa3;
-  box-shadow: 0 0 12px rgba(255,79,163,.2);
+  border-color: var(--purple);
+  box-shadow: 0 0 12px rgba(135,60,255,.15);
 }
 
 textarea {
-  min-height: 110px;
+  min-height: 120px;
   resize: vertical;
 }
 
-button {
-  padding: 15px;
-  background: linear-gradient(90deg, #ff4fa3, #a65cff);
-  border: none;
-  border-radius: 7px;
+form button {
+  padding: 16px;
+  background: var(--purple);
   color: white;
-  font-size: 16px;
+  border: none;
+  border-radius: 6px;
   font-weight: bold;
+  letter-spacing: 1px;
   cursor: pointer;
   transition: .3s;
 }
 
-button:hover {
+form button:hover {
+  background: #a06aff;
   transform: translateY(-3px);
-  box-shadow: 0 0 20px rgba(255,79,163,.45);
 }
+
+/* FOOTER */
 
 footer {
+  padding: 40px 7%;
   text-align: center;
-  padding: 25px;
-  border-top: 1px solid #29202e;
-  color: #888;
-  font-size: 13px;
+  border-top: 1px solid #282433;
+  background: #08080d;
 }
 
-/* SCROLL REVEAL */
+.footer-logo {
+  color: var(--silver);
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.footer-logo span {
+  color: var(--purple-light);
+}
+
+footer p {
+  color: #777585;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.footer-links a {
+  color: #aaa9ba;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--purple-light);
+}
+
+/* ANIMATIONS */
 
 .reveal {
   opacity: 0;
   transform: translateY(30px);
-  transition: opacity .8s ease, transform .8s ease;
+  transition: .8s ease;
 }
 
 .reveal.show {
@@ -365,29 +575,54 @@ footer {
   }
 }
 
-@keyframes titleGlow {
-  to {
-    background-position: 200% center;
-  }
+@keyframes titleMove {
+  to { background-position: 250% center; }
 }
 
-@keyframes logoGlow {
-  from { text-shadow: 0 0 4px #ff4fa3; }
-  to { text-shadow: 0 0 16px #ff4fa3; }
+@keyframes pulse {
+  from { transform: scale(.9); opacity: .3; }
+  to { transform: scale(1.15); opacity: .8; }
 }
 
-@keyframes backgroundMove {
-  from { transform: translateX(-30%) rotate(15deg); }
-  to { transform: translateX(30%) rotate(15deg); }
-}
+/* MOBILE */
 
-@media(max-width: 500px) {
+@media(max-width:750px) {
   header {
-    justify-content: center;
+    padding: 17px 5%;
+  }
+
+  .menu-btn {
+    display: block;
   }
 
   nav {
-    justify-content: center;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: #101019;
+    border-bottom: 1px solid #30283e;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 520px;
+  }
+
+  section {
+    padding: 70px 5%;
+  }
+
+  .section-heading h2 {
+    font-size: 27px;
   }
 
   .member-card {
@@ -395,16 +630,20 @@ footer {
   }
 
   .member-pfp {
-    width: 145px;
-    height: 145px;
+    width: 140px;
+    height: 140px;
+  }
+
+  .apply-box {
+    padding: 22px;
   }
 }
 
-@media(prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion:reduce) {
   *, *::before, *::after {
-    scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
+    scroll-behavior: auto !important;
   }
 
   .reveal {
@@ -418,80 +657,144 @@ footer {
 <body>
 
 <header>
-  <div class="logo">TEAM KRYPT</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#roster">Roster</a>
-    <a href="#requirements">Requirements</a>
-    <a href="#apply">Apply</a>
+  <div class="logo">TEAM <span>KRYPT</span></div>
+
+  <button class="menu-btn" id="menuBtn"
+    aria-label="Toggle navigation"
+    aria-expanded="false">☰</button>
+
+  <nav id="navigation">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#roster">ROSTER</a>
+    <a href="#requirements">REQUIREMENTS</a>
+    <a href="#media">MEDIA</a>
+    <a href="#news">NEWS</a>
+    <a href="#apply">APPLY</a>
   </nav>
 </header>
 
+<!-- HOME -->
+
 <section class="hero" id="home">
-  <h1>TEAM KRYPT</h1>
-  <p>Built Different. United as One.</p>
-  <a href="#roster">VIEW OUR ROSTER</a>
+  <div class="hero-content">
+
+    <div class="eyebrow">OFFICIAL ESPORTS ORGANIZATION</div>
+
+    <h1>TEAM KRYPT</h1>
+
+    <p>Built Different. United as One.</p>
+
+    <div class="hero-buttons">
+      <a href="#roster" class="btn btn-primary">
+        EXPLORE ROSTER
+      </a>
+
+      <a href="#apply" class="btn btn-secondary">
+        JOIN THE TEAM
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+  <div class="section-heading reveal">
+    <div class="overline">WHO WE ARE</div>
+    <h2>ABOUT <span class="accent">KRYPT</span></h2>
+    <p>More than a team. A community.</p>
+  </div>
+
+  <div class="about-content reveal">
+    <h3>Built Different. United as One.</h3>
+
+    <p>
+      Team Krypt is a Rocket League organization
+      built around creativity, dedication and
+      community. We bring together talented players
+      and creators who share a passion for improving
+      their skills and representing the team.
+    </p>
+  </div>
+
 </section>
 
 <!-- ROSTER -->
 
 <section id="roster">
-  <h2 class="section-title">OUR <span class="accent">ROSTER</span></h2>
-  <p class="section-subtitle">Meet the members of Team Krypt.</p>
+
+  <div class="section-heading reveal">
+    <div class="overline">THE PEOPLE BEHIND KRYPT</div>
+    <h2>OUR <span class="accent">ROSTER</span></h2>
+    <p>Meet the members of Team Krypt.</p>
+  </div>
 
   <div class="roster-wrapper">
+
     <div class="roster-track" id="rosterTrack">
 
       <div class="member-card">
-        <img class="member-pfp" src="01-silver.png" alt="Nxrro profile picture">
+        <img class="member-pfp" src="01-silver.png"
+          alt="Nxrro profile picture">
         <h3>Nxrro</h3>
         <span class="member-role">Owner</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="02-pink.png" alt="VXN1SH profile picture">
+        <img class="member-pfp" src="02-pink.png"
+          alt="VXN1SH profile picture">
         <h3>VXN1SH</h3>
         <span class="member-role">Co-owner</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="03-purple.png" alt="Art profile picture">
+        <img class="member-pfp" src="03-purple.png"
+          alt="Art profile picture">
         <h3>Art</h3>
         <span class="member-role">Freestyler / Content Creator</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="04-blue.png" alt="zixel profile picture">
+        <img class="member-pfp" src="04-blue.png"
+          alt="zixel profile picture">
         <h3>zixel</h3>
         <span class="member-role">CCH</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="05-red.png" alt="saiinzzz profile picture">
+        <img class="member-pfp" src="05-red.png"
+          alt="saiinzzz profile picture">
         <h3>saiinzzz</h3>
         <span class="member-role">CCH</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="06-cyan.png" alt="jmosh profile picture">
+        <img class="member-pfp" src="06-cyan.png"
+          alt="jmosh profile picture">
         <h3>jmosh</h3>
         <span class="member-role">CCH</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="07-lavender.png" alt="Red_Foxy profile picture">
+        <img class="member-pfp" src="07-lavender.png"
+          alt="Red_Foxy profile picture">
         <h3>Red_Foxy</h3>
         <span class="member-role">VFX</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="08-magenta.png" alt="kaydenye profile picture">
+        <img class="member-pfp" src="08-magenta.png"
+          alt="kaydenye profile picture">
         <h3>kaydenye</h3>
         <span class="member-role">Content Creator</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="09-charcoal.png" alt="sicariijackal profile picture">
+        <img class="member-pfp" src="09-charcoal.png"
+          alt="sicariijackal profile picture">
         <h3>sicariijackal</h3>
         <span class="member-role">Content Creator</span>
       </div>
@@ -499,19 +802,29 @@ footer {
     </div>
 
     <div class="roster-controls">
-      <button type="button" id="rosterPrev" aria-label="Previous member">‹</button>
-      <button type="button" id="rosterNext" aria-label="Next member">›</button>
+      <button type="button" id="rosterPrev"
+        aria-label="Previous member">‹</button>
+
+      <button type="button" id="rosterNext"
+        aria-label="Next member">›</button>
     </div>
 
-    <p class="roster-hint">SWIPE LEFT OR RIGHT TO EXPLORE THE ROSTER</p>
+    <p class="roster-hint">
+      SWIPE LEFT OR RIGHT TO EXPLORE
+    </p>
+
   </div>
 </section>
 
 <!-- REQUIREMENTS -->
 
 <section class="requirements" id="requirements">
-  <h2 class="section-title">TEAM <span class="accent">REQUIREMENTS</span></h2>
-  <p class="section-subtitle">What it takes to join Krypt.</p>
+
+  <div class="section-heading reveal">
+    <div class="overline">BECOME PART OF THE TEAM</div>
+    <h2>TEAM <span class="accent">REQUIREMENTS</span></h2>
+    <p>What it takes to join Krypt.</p>
+  </div>
 
   <div class="requirements-grid">
 
@@ -555,18 +868,81 @@ footer {
   </div>
 </section>
 
+<!-- MEDIA -->
+
+<section id="media">
+
+  <div class="section-heading reveal">
+    <div class="overline">OUR CONTENT</div>
+    <h2>KRYPT <span class="accent">MEDIA</span></h2>
+    <p>Creativity, gameplay and content.</p>
+  </div>
+
+  <div class="media-grid">
+
+    <div class="media-card reveal">
+      <h3>GAMEPLAY</h3>
+      <p>Rocket League gameplay and freestyle highlights.</p>
+    </div>
+
+    <div class="media-card reveal">
+      <h3>EDITING</h3>
+      <p>Creative edits and visual work from our members.</p>
+    </div>
+
+    <div class="media-card reveal">
+      <h3>TEAM CONTENT</h3>
+      <p>Team projects, collaborations and showcases.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- NEWS -->
+
+<section id="news">
+
+  <div class="section-heading reveal">
+    <div class="overline">STAY CONNECTED</div>
+    <h2>LATEST <span class="accent">NEWS</span></h2>
+    <p>Official updates from Team Krypt.</p>
+  </div>
+
+  <div class="news-box reveal">
+    <h3>Something New Is Coming</h3>
+    <p>
+      Welcome to the official Team Krypt website.
+      Stay tuned for team announcements, new members
+      and upcoming updates.
+    </p>
+  </div>
+
+</section>
+
 <!-- APPLICATION -->
 
-<section id="apply">
-  <h2 class="section-title">JOIN <span class="accent">KRYPT</span></h2>
-  <p class="section-subtitle">Interested in joining? Submit an application.</p>
+<section class="apply" id="apply">
+
+  <div class="section-heading reveal">
+    <div class="overline">YOUR JOURNEY STARTS HERE</div>
+    <h2>JOIN <span class="accent">KRYPT</span></h2>
+    <p>Interested in joining? Submit an application.</p>
+  </div>
 
   <div class="apply-box reveal">
-    <form action="https://formspree.io/f/xvkrdbpb" method="POST">
 
-      <input type="text" name="Discord Username" placeholder="Discord Username" required>
+    <form action="https://formspree.io/f/xvkrdbpb"
+      method="POST">
 
-      <input type="text" name="Rocket League Rank / MMR" placeholder="Rank / MMR" required>
+      <input type="text"
+        name="Discord Username"
+        placeholder="Discord Username"
+        required>
+
+      <input type="text"
+        name="Rocket League Rank / MMR"
+        placeholder="Rank / MMR"
+        required>
 
       <select name="Role Applying For" required>
         <option value="">Choose a role</option>
@@ -579,33 +955,83 @@ footer {
         <option>Content Creator</option>
       </select>
 
-      <input type="url" name="Gameplay Clips" placeholder="YouTube clip link">
+      <input type="url"
+        name="Gameplay Clips"
+        placeholder="YouTube clip link">
 
-      <textarea name="Why Join Krypt" placeholder="Why do you want to join Team Krypt?" required></textarea>
+      <textarea name="Why Join Krypt"
+        placeholder="Why do you want to join Team Krypt?"
+        required></textarea>
 
-      <button type="submit">SUBMIT APPLICATION</button>
+      <button type="submit">
+        SUBMIT APPLICATION
+      </button>
 
     </form>
+
   </div>
 </section>
 
+<!-- FOOTER -->
+
 <footer>
-  © 2026 TEAM KRYPT. ALL RIGHTS RESERVED.
+
+  <div class="footer-logo">
+    TEAM <span>KRYPT</span>
+  </div>
+
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#roster">Roster</a>
+    <a href="#media">Media</a>
+    <a href="#apply">Apply</a>
+  </div>
+
+  <p>
+    © 2026 TEAM KRYPT. ALL RIGHTS RESERVED.
+  </p>
+
+  <p>Built Different. United as One.</p>
+
 </footer>
 
 <script>
-// ROSTER SWIPING
+
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navigation = document.getElementById("navigation");
+
+menuBtn.addEventListener("click", () => {
+  const isOpen = navigation.classList.toggle("open");
+
+  menuBtn.setAttribute("aria-expanded", isOpen);
+  menuBtn.textContent = isOpen ? "✕" : "☰";
+});
+
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "☰";
+  });
+});
+
+// ROSTER CONTROLS
 
 const rosterTrack = document.getElementById("rosterTrack");
 
-document.getElementById("rosterNext").addEventListener("click", () => {
+document.getElementById("rosterNext")
+.addEventListener("click", () => {
   rosterTrack.scrollBy({
     left: 248,
     behavior: "smooth"
   });
 });
 
-document.getElementById("rosterPrev").addEventListener("click", () => {
+document.getElementById("rosterPrev")
+.addEventListener("click", () => {
   rosterTrack.scrollBy({
     left: -248,
     behavior: "smooth"
@@ -614,13 +1040,17 @@ document.getElementById("rosterPrev").addEventListener("click", () => {
 
 // SCROLL REVEAL
 
-const observer = new IntersectionObserver((entries) => {
+const observer = new IntersectionObserver(entries => {
+
   entries.forEach(entry => {
+
     if (entry.isIntersecting) {
       entry.target.classList.add("show");
       observer.unobserve(entry.target);
     }
+
   });
+
 }, {
   threshold: 0.12
 });
@@ -628,6 +1058,7 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll(".reveal").forEach(element => {
   observer.observe(element);
 });
+
 </script>
 
 </body>
