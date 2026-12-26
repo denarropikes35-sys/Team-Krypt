@@ -33,9 +33,7 @@ body {
   overflow-x: hidden;
 }
 
-a {
-  color: inherit;
-}
+a { color: inherit; }
 
 /* HEADER */
 
@@ -59,9 +57,7 @@ header {
   color: var(--silver);
 }
 
-.logo span {
-  color: var(--purple-light);
-}
+.logo span { color: var(--purple-light); }
 
 nav {
   display: flex;
@@ -76,9 +72,7 @@ nav a {
   transition: .3s;
 }
 
-nav a:hover {
-  color: var(--purple-light);
-}
+nav a:hover { color: var(--purple-light); }
 
 .menu-btn {
   display: none;
@@ -216,9 +210,7 @@ section {
   font-size: 14px;
 }
 
-.accent {
-  color: var(--purple-light);
-}
+.accent { color: var(--purple-light); }
 
 .overline {
   color: var(--purple-light);
@@ -229,9 +221,7 @@ section {
 
 /* ABOUT */
 
-.about {
-  background: #0d0d15;
-}
+.about { background: #0d0d15; }
 
 .about-content {
   max-width: 850px;
@@ -268,9 +258,7 @@ section {
   -webkit-overflow-scrolling: touch;
 }
 
-.roster-track::-webkit-scrollbar {
-  display: none;
-}
+.roster-track::-webkit-scrollbar { display: none; }
 
 .member-card {
   flex: 0 0 230px;
@@ -335,9 +323,7 @@ section {
   transition: .3s;
 }
 
-.roster-controls button:hover {
-  background: var(--purple);
-}
+.roster-controls button:hover { background: var(--purple); }
 
 .roster-hint {
   text-align: center;
@@ -349,9 +335,7 @@ section {
 
 /* REQUIREMENTS */
 
-.requirements {
-  background: #0d0d15;
-}
+.requirements { background: #0d0d15; }
 
 .requirements-grid {
   max-width: 1100px;
@@ -386,41 +370,60 @@ section {
   font-size: 13px;
 }
 
-/* MEDIA */
+/* KRYPT MEDIA */
 
-.media-grid {
-  max-width: 1000px;
+#media { background: #08080d; }
+
+.video-grid {
+  max-width: 1050px;
   margin: auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap: 25px;
 }
 
-.media-card {
-  min-height: 170px;
-  padding: 25px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  background: linear-gradient(145deg,#201a30,#11111a);
+.video-card {
+  background: #141420;
   border: 1px solid #373047;
-  border-radius: 10px;
+  border-radius: 12px;
+  overflow: hidden;
   transition: .3s;
 }
 
-.media-card:hover {
-  transform: translateY(-5px);
+.video-card:hover {
+  transform: translateY(-6px);
   border-color: var(--purple);
+  box-shadow: 0 10px 30px rgba(135,60,255,.15);
 }
 
-.media-card h3 {
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-info { padding: 20px; }
+
+.video-info span {
+  color: var(--purple-light);
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.video-info h3 {
+  margin-top: 10px;
   color: var(--silver);
-  margin-bottom: 9px;
-}
-
-.media-card p {
-  color: var(--muted);
-  font-size: 13px;
+  font-size: 17px;
 }
 
 /* NEWS */
@@ -448,9 +451,7 @@ section {
 
 /* APPLICATION */
 
-.apply {
-  background: #0d0d15;
-}
+.apply { background: #0d0d15; }
 
 .apply-box {
   max-width: 650px;
@@ -523,9 +524,7 @@ footer {
   margin-bottom: 15px;
 }
 
-.footer-logo span {
-  color: var(--purple-light);
-}
+.footer-logo span { color: var(--purple-light); }
 
 footer p {
   color: #777585;
@@ -547,9 +546,7 @@ footer p {
   text-decoration: none;
 }
 
-.footer-links a:hover {
-  color: var(--purple-light);
-}
+.footer-links a:hover { color: var(--purple-light); }
 
 /* ANIMATIONS */
 
@@ -591,9 +588,7 @@ footer p {
     padding: 17px 5%;
   }
 
-  .menu-btn {
-    display: block;
-  }
+  .menu-btn { display: block; }
 
   nav {
     display: none;
@@ -609,34 +604,22 @@ footer p {
     align-items: center;
   }
 
-  nav.open {
-    display: flex;
-  }
+  nav.open { display: flex; }
 
-  .hero {
-    min-height: 520px;
-  }
+  .hero { min-height: 520px; }
 
-  section {
-    padding: 70px 5%;
-  }
+  section { padding: 70px 5%; }
 
-  .section-heading h2 {
-    font-size: 27px;
-  }
+  .section-heading h2 { font-size: 27px; }
 
-  .member-card {
-    flex-basis: 205px;
-  }
+  .member-card { flex-basis: 205px; }
 
   .member-pfp {
     width: 140px;
     height: 140px;
   }
 
-  .apply-box {
-    padding: 22px;
-  }
+  .apply-box { padding: 22px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -678,11 +661,8 @@ footer p {
 
 <section class="hero" id="home">
   <div class="hero-content">
-
     <div class="eyebrow">OFFICIAL ESPORTS ORGANIZATION</div>
-
     <h1>TEAM KRYPT</h1>
-
     <p>Built Different. United as One.</p>
 
     <div class="hero-buttons">
@@ -694,14 +674,12 @@ footer p {
         JOIN THE TEAM
       </a>
     </div>
-
   </div>
 </section>
 
 <!-- ABOUT -->
 
 <section class="about" id="about">
-
   <div class="section-heading reveal">
     <div class="overline">WHO WE ARE</div>
     <h2>ABOUT <span class="accent">KRYPT</span></h2>
@@ -710,7 +688,6 @@ footer p {
 
   <div class="about-content reveal">
     <h3>Built Different. United as One.</h3>
-
     <p>
       Team Krypt is a Rocket League organization
       built around creativity, dedication and
@@ -719,13 +696,11 @@ footer p {
       their skills and representing the team.
     </p>
   </div>
-
 </section>
 
 <!-- ROSTER -->
 
 <section id="roster">
-
   <div class="section-heading reveal">
     <div class="overline">THE PEOPLE BEHIND KRYPT</div>
     <h2>OUR <span class="accent">ROSTER</span></h2>
@@ -733,68 +708,58 @@ footer p {
   </div>
 
   <div class="roster-wrapper">
-
     <div class="roster-track" id="rosterTrack">
 
       <div class="member-card">
-        <img class="member-pfp" src="01-silver.png"
-          alt="Nxrro profile picture">
+        <img class="member-pfp" src="01-silver.png" alt="Nxrro">
         <h3>Nxrro</h3>
         <span class="member-role">Owner</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="02-pink.png"
-          alt="VXN1SH profile picture">
+        <img class="member-pfp" src="02-pink.png" alt="VXN1SH">
         <h3>VXN1SH</h3>
         <span class="member-role">Co-owner</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="03-purple.png"
-          alt="Art profile picture">
+        <img class="member-pfp" src="03-purple.png" alt="Art">
         <h3>Art</h3>
         <span class="member-role">Freestyler / Content Creator</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="04-blue.png"
-          alt="zixel profile picture">
+        <img class="member-pfp" src="04-blue.png" alt="zixel">
         <h3>zixel</h3>
         <span class="member-role">CCH</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="05-red.png"
-          alt="saiinzzz profile picture">
+        <img class="member-pfp" src="05-red.png" alt="saiinzzz">
         <h3>saiinzzz</h3>
         <span class="member-role">CCH</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="06-cyan.png"
-          alt="jmosh profile picture">
+        <img class="member-pfp" src="06-cyan.png" alt="jmosh">
         <h3>jmosh</h3>
         <span class="member-role">CCH</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="07-lavender.png"
-          alt="Red_Foxy profile picture">
+        <img class="member-pfp" src="07-lavender.png" alt="Red_Foxy">
         <h3>Red_Foxy</h3>
         <span class="member-role">VFX</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="08-magenta.png"
-          alt="kaydenye profile picture">
+        <img class="member-pfp" src="08-magenta.png" alt="kaydenye">
         <h3>kaydenye</h3>
         <span class="member-role">Content Creator</span>
       </div>
 
       <div class="member-card">
-        <img class="member-pfp" src="09-charcoal.png"
-          alt="sicariijackal profile picture">
+        <img class="member-pfp" src="09-charcoal.png" alt="sicariijackal">
         <h3>sicariijackal</h3>
         <span class="member-role">Content Creator</span>
       </div>
@@ -812,14 +777,12 @@ footer p {
     <p class="roster-hint">
       SWIPE LEFT OR RIGHT TO EXPLORE
     </p>
-
   </div>
 </section>
 
 <!-- REQUIREMENTS -->
 
 <section class="requirements" id="requirements">
-
   <div class="section-heading reveal">
     <div class="overline">BECOME PART OF THE TEAM</div>
     <h2>TEAM <span class="accent">REQUIREMENTS</span></h2>
@@ -868,31 +831,51 @@ footer p {
   </div>
 </section>
 
-<!-- MEDIA -->
+<!-- KRYPT MEDIA -->
 
 <section id="media">
-
   <div class="section-heading reveal">
     <div class="overline">OUR CONTENT</div>
     <h2>KRYPT <span class="accent">MEDIA</span></h2>
-    <p>Creativity, gameplay and content.</p>
+    <p>Official Team Krypt videos and highlights.</p>
   </div>
 
-  <div class="media-grid">
+  <div class="video-grid">
 
-    <div class="media-card reveal">
-      <h3>GAMEPLAY</h3>
-      <p>Rocket League gameplay and freestyle highlights.</p>
+    <div class="video-card reveal">
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/aSDAbDzDKdc"
+          title="Team Krypt Video 1"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <div class="video-info">
+        <span>TEAM KRYPT</span>
+        <h3>Official Team Video</h3>
+      </div>
     </div>
 
-    <div class="media-card reveal">
-      <h3>EDITING</h3>
-      <p>Creative edits and visual work from our members.</p>
-    </div>
+    <div class="video-card reveal">
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/9PtcfoJkj6E"
+          title="Team Krypt Video 2"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
 
-    <div class="media-card reveal">
-      <h3>TEAM CONTENT</h3>
-      <p>Team projects, collaborations and showcases.</p>
+      <div class="video-info">
+        <span>TEAM KRYPT</span>
+        <h3>Team Highlights</h3>
+      </div>
     </div>
 
   </div>
@@ -901,7 +884,6 @@ footer p {
 <!-- NEWS -->
 
 <section id="news">
-
   <div class="section-heading reveal">
     <div class="overline">STAY CONNECTED</div>
     <h2>LATEST <span class="accent">NEWS</span></h2>
@@ -916,13 +898,11 @@ footer p {
       and upcoming updates.
     </p>
   </div>
-
 </section>
 
 <!-- APPLICATION -->
 
 <section class="apply" id="apply">
-
   <div class="section-heading reveal">
     <div class="overline">YOUR JOURNEY STARTS HERE</div>
     <h2>JOIN <span class="accent">KRYPT</span></h2>
@@ -930,7 +910,6 @@ footer p {
   </div>
 
   <div class="apply-box reveal">
-
     <form action="https://formspree.io/f/xvkrdbpb"
       method="POST">
 
@@ -968,14 +947,12 @@ footer p {
       </button>
 
     </form>
-
   </div>
 </section>
 
 <!-- FOOTER -->
 
 <footer>
-
   <div class="footer-logo">
     TEAM <span>KRYPT</span>
   </div>
@@ -988,12 +965,8 @@ footer p {
     <a href="#apply">Apply</a>
   </div>
 
-  <p>
-    © 2026 TEAM KRYPT. ALL RIGHTS RESERVED.
-  </p>
-
+  <p>© 2026 TEAM KRYPT. ALL RIGHTS RESERVED.</p>
   <p>Built Different. United as One.</p>
-
 </footer>
 
 <script>
@@ -1041,25 +1014,5 @@ document.getElementById("rosterPrev")
 // SCROLL REVEAL
 
 const observer = new IntersectionObserver(entries => {
-
   entries.forEach(entry => {
-
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-      observer.unobserve(entry.target);
-    }
-
-  });
-
-}, {
-  threshold: 0.12
-});
-
-document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
-});
-
-</script>
-
-</body>
-</html>
+    if (entry.i
