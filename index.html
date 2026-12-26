@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Krypt | Official</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #08080d;
+  color: white;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,8,13,.95);
+  border-bottom: 1px solid #29202e;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  color: #ff4fa3;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #ff4fa3;
+}
+
+.hero {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px;
+  background:
+    radial-gradient(circle at 50% 45%, #49123d 0%, #160d20 35%, #08080d 75%);
+}
+
+.hero h1 {
+  font-size: clamp(42px, 9vw, 75px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  background: linear-gradient(90deg, #ff4fa3, #a65cff);
+  color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  color: #c5b6cb;
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+.hero a {
+  margin-top: 28px;
+  padding: 14px 28px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #ff4fa3, #a65cff);
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+section {
+  padding: 75px 7%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #aaa;
+  margin-bottom: 35px;
+}
+
+.accent {
+  color: #ff4fa3;
+}
+
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  max-width: 1050px;
+  margin: auto;
+}
+
+.member-card {
+  background: #121019;
+  border: 1px solid #332238;
+  border-radius: 12px;
+  padding: 25px;
+  transition: .2s;
+}
+
+.member-card:hover {
+  transform: translateY(-5px);
+  border-color: #ff4fa3;
+}
+
+.member-card h3 {
+  color: #ff65b0;
+  margin-bottom: 14px;
+  font-size: 19px;
+}
+
+.member {
+  display: block;
+  color: #ded7e3;
+  padding: 7px 0;
+  border-bottom: 1px solid #29232e;
+}
+
+.member:last-child {
+  border-bottom: none;
+}
+
+.requirements {
+  background: #100d16;
+}
+
+.requirements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  max-width: 1050px;
+  margin: auto;
+}
+
+.requirement-card {
+  background: #18131f;
+  border: 1px solid #3a2541;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.requirement-card h3 {
+  color: #ff65b0;
+  margin-bottom: 15px;
+}
+
+.requirement-card ul {
+  padding-left: 18px;
+  color: #c9c0ce;
+  line-height: 1.8;
+}
+
+.apply-box {
+  max-width: 650px;
+  margin: auto;
+  background: #121019;
+  border: 1px solid #39233e;
+  border-radius: 14px;
+  padding: 30px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 7px;
+  border: 1px solid #403047;
+  background: #09080e;
+  color: white;
+  outline: none;
+  font-size: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #ff4fa3;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+button {
+  padding: 15px;
+  background: linear-gradient(90deg, #ff4fa3, #a65cff);
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: .9;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid #29202e;
+  color: #888;
+  font-size: 13px;
+}
+
+@media(max-width: 500px) {
+  header {
+    justify-content: center;
+  }
+  nav {
+    justify-content: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">TEAM KRYPT</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#roster">Roster</a>
+    <a href="#requirements">Requirements</a>
+    <a href="#apply">Apply</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <h1>TEAM KRYPT</h1>
+  <p>Built Different. United as One.</p>
+  <a href="#roster">VIEW OUR ROSTER</a>
+</section>
+
+<!-- ROSTER -->
+<section id="roster">
+  <h2 class="section-title">OUR <span class="accent">ROSTER</span></h2>
+  <p class="section-subtitle">Meet the members of Team Krypt.</p>
+
+  <div class="roster-grid">
+
+    <div class="member-card">
+      <h3>👑 Owner</h3>
+      <span class="member">Nxrro</span>
+    </div>
+
+    <div class="member-card">
+      <h3>Co-owner</h3>
+      <span class="member">VXN1SH</span>
+    </div>
+
+    <div class="member-card">
+      <h3>Freestyler</h3>
+      <span class="member">Art</span>
+    </div>
+
+    <div class="member-card">
+      <h3>CCH</h3>
+      <span class="member">zixel</span>
+      <span class="member">saiinzzz</span>
+      <span class="member">jmosh</span>
+    </div>
+
+    <div class="member-card">
+      <h3>VFX</h3>
+      <span class="member">Red_Foxy</span>
+    </div>
+
+    <div class="member-card">
+      <h3>Content Creator</h3>
+      <span class="member">art</span>
+      <span class="member">kaydenye</span>
+      <span class="member">sicariijackal</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section class="requirements" id="requirements">
+  <h2 class="section-title">TEAM <span class="accent">REQUIREMENTS</span></h2>
+  <p class="section-subtitle">What it takes to join Krypt.</p>
+
+  <div class="requirements-grid">
+
+    <div class="requirement-card">
+      <h3>CCH</h3>
+      <ul>
+        <li>1230+ MMR</li>
+        <li>Double or triple pop reset</li>
+        <li>2–3 creative resets in-game</li>
+        <li>Good touches and setups</li>
+      </ul>
+    </div>
+
+    <div class="requirement-card">
+      <h3>Freestyler</h3>
+      <ul>
+        <li>5–6 creative resets in freeplay or game</li>
+        <li>Clean setups and touches</li>
+        <li>Creative mechanics</li>
+      </ul>
+    </div>
+
+    <div class="requirement-card">
+      <h3>Ground Freestyler</h3>
+      <ul>
+        <li>2 360 dribbles</li>
+        <li>In-game or freeplay clips</li>
+        <li>Fake breezi</li>
+      </ul>
+    </div>
+
+    <div class="requirement-card">
+      <h3>Pincher</h3>
+      <ul>
+        <li>PB of 195–200</li>
+        <li>Consistent 170+ pinches</li>
+        <li>Good setups</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- APPLICATION -->
+<section id="apply">
+  <h2 class="section-title">JOIN <span class="accent">KRYPT</span></h2>
+  <p class="section-subtitle">Interested in joining? Submit an application.</p>
+
+  <div class="apply-box">
+    <form action="https://formspree.io/f/xvkrdbpb" method="POST">
+
+      <input
+        type="text"
+        name="Discord Username"
+        placeholder="Discord Username"
+        required
+      >
+
+      <input
+        type="text"
+        name="Rocket League Rank / MMR"
+        placeholder="Rank / MMR"
+        required
+      >
+
+      <select name="Role Applying For" required>
+        <option value="">Choose a role</option>
+        <option>CCH</option>
+        <option>Freestyler</option>
+        <option>Ground Freestyler</option>
+        <option>Pincher</option>
+        <option>GFX</option>
+        <option>VFX</option>
+        <option>Content Creator</option>
+      </select>
+
+      <input
+        type="url"
+        name="Gameplay Clips"
+        placeholder="YouTube clip link"
+      >
+
+      <textarea
+        name="Why Join Krypt"
+        placeholder="Why do you want to join Team Krypt?"
+        required
+      ></textarea>
+
+      <button type="submit">SUBMIT APPLICATION</button>
+
+    </form>
+  </div>
+</section>
+
+<footer>
+  © 2026 TEAM KRYPT. ALL RIGHTS RESERVED.
+</footer>
+
+</body>
+</html>
