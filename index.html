@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08080d">
-
 <title>Team Krypt | Official</title>
 
 <style>
@@ -666,13 +665,8 @@ footer p {
     <p>Built Different. United as One.</p>
 
     <div class="hero-buttons">
-      <a href="#roster" class="btn btn-primary">
-        EXPLORE ROSTER
-      </a>
-
-      <a href="#apply" class="btn btn-secondary">
-        JOIN THE TEAM
-      </a>
+      <a href="#roster" class="btn btn-primary">EXPLORE ROSTER</a>
+      <a href="#apply" class="btn btn-secondary">JOIN THE TEAM</a>
     </div>
   </div>
 </section>
@@ -767,16 +761,11 @@ footer p {
     </div>
 
     <div class="roster-controls">
-      <button type="button" id="rosterPrev"
-        aria-label="Previous member">‹</button>
-
-      <button type="button" id="rosterNext"
-        aria-label="Next member">›</button>
+      <button type="button" id="rosterPrev" aria-label="Previous member">‹</button>
+      <button type="button" id="rosterNext" aria-label="Next member">›</button>
     </div>
 
-    <p class="roster-hint">
-      SWIPE LEFT OR RIGHT TO EXPLORE
-    </p>
+    <p class="roster-hint">SWIPE LEFT OR RIGHT TO EXPLORE</p>
   </div>
 </section>
 
@@ -910,8 +899,7 @@ footer p {
   </div>
 
   <div class="apply-box reveal">
-    <form action="https://formspree.io/f/xvkrdbpb"
-      method="POST">
+    <form action="https://formspree.io/f/xvkrdbpb" method="POST">
 
       <input type="text"
         name="Discord Username"
@@ -942,9 +930,7 @@ footer p {
         placeholder="Why do you want to join Team Krypt?"
         required></textarea>
 
-      <button type="submit">
-        SUBMIT APPLICATION
-      </button>
+      <button type="submit">SUBMIT APPLICATION</button>
 
     </form>
   </div>
@@ -1015,4 +1001,17 @@ document.getElementById("rosterPrev")
 
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
-    if (entry.i
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+</script>
+</body>
+</html>
